@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>Карусель 5 — ГВ и операция</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::-webkit-scrollbar { display: none; }
+  body { scrollbar-width: none; font-family: 'Inter', -apple-system, sans-serif; background: #F0EDE8; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px; }
+  :root { --bg: #FBF8F5; --bg-warm: #FDF5F0; --rose: #C9968A; --rose-light: #F2DDD8; --rose-dark: #A67568; --text: #2A2422; --text-light: #6B5F5C; }
+  .slide { width: 1080px; height: 1080px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 90px 100px; background: var(--bg); }
+  .slide-warm { background: var(--bg-warm); }
+  .accent-line { position: absolute; left: 0; top: 0; width: 12px; height: 100%; background: var(--rose); }
+  .badge { background: var(--rose-light); color: var(--rose-dark); font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 22px; border-radius: 40px; margin-bottom: 56px; }
+  .headline { font-size: 72px; font-weight: 800; line-height: 1.1; color: var(--text); margin-bottom: 32px; max-width: 820px; }
+  .sub { font-size: 32px; font-weight: 400; color: var(--text-light); line-height: 1.45; }
+  .logo { position: absolute; font-size: 20px; font-weight: 600; color: var(--rose); }
+  .logo-br { bottom: 72px; right: 100px; }
+  .logo-tr { top: 72px; right: 100px; }
+  .slide-num { position: absolute; font-size: 20px; color: var(--text-light); }
+  .slide-num-bl { bottom: 72px; left: 100px; }
+  .slide-num-tl { top: 72px; left: 100px; }
+  .title { font-size: 52px; font-weight: 700; line-height: 1.15; color: var(--text); margin-bottom: 44px; max-width: 820px; }
+  .divider { width: 72px; height: 4px; background: var(--rose); border-radius: 2px; margin-bottom: 44px; }
+  .body { font-size: 28px; font-weight: 400; line-height: 1.6; color: var(--text-light); max-width: 820px; }
+  .body strong { color: var(--text); font-weight: 600; }
+  .ok-box { background: #EDF7ED; border-radius: 24px; padding: 36px 56px; margin-bottom: 24px; max-width: 820px; display: flex; align-items: flex-start; gap: 24px; }
+  .ok-box .ok-icon { font-size: 40px; flex-shrink: 0; }
+  .ok-box .ok-content .ok-title { font-size: 26px; font-weight: 700; color: #3A7A3A; margin-bottom: 8px; }
+  .ok-box .ok-content .ok-text { font-size: 24px; color: var(--text-light); line-height: 1.45; }
+  .pause-box { background: var(--rose-light); border-radius: 24px; padding: 36px 56px; margin-bottom: 24px; max-width: 820px; display: flex; align-items: flex-start; gap: 24px; }
+  .pause-box .pause-icon { font-size: 40px; flex-shrink: 0; }
+  .pause-box .pause-content .pause-title { font-size: 26px; font-weight: 700; color: var(--rose-dark); margin-bottom: 8px; }
+  .pause-box .pause-content .pause-text { font-size: 24px; color: var(--text-light); line-height: 1.45; }
+  .schema-box { background: var(--rose-light); border-radius: 24px; padding: 44px 56px; margin-top: 40px; max-width: 820px; }
+  .schema-title { font-size: 26px; font-weight: 700; color: var(--rose-dark); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .schema-text { font-size: 26px; color: var(--text); line-height: 1.55; }
+  .slide-cta { background: var(--text); }
+  .cta-headline { font-size: 62px; font-weight: 800; line-height: 1.12; color: #FBF8F5; margin-bottom: 40px; max-width: 820px; }
+  .cta-sub { font-size: 28px; color: rgba(251,248,245,0.65); line-height: 1.55; margin-bottom: 64px; max-width: 700px; }
+  .cta-btn { display: inline-block; background: var(--rose); color: #fff; font-size: 30px; font-weight: 700; padding: 24px 52px; border-radius: 60px; }
+  .logo-cta { color: rgba(251,248,245,0.4) !important; }
+  .num-cta { color: rgba(251,248,245,0.4) !important; }
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114509251,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114509251" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+
+<!-- СЛАЙД 1 -->
+<div class="slide slide-warm" id="s1">
+  <div class="accent-line"></div>
+  <div class="badge">Самый частый вопрос в личку</div>
+  <div class="headline">"Я бы сделала операцию, но кормлю."</div>
+  <div class="sub">Подожди.<br>Это важно.</div>
+  <div class="logo logo-br">@poslerodovaya.hirurgiya</div>
+  <div class="slide-num slide-num-bl">1 / 6</div>
+</div>
+
+<!-- СЛАЙД 2 -->
+<div class="slide" id="s2">
+  <div class="slide-num slide-num-tl">2 / 6</div>
+  <div class="logo logo-tr">@poslerodovaya.hirurgiya</div>
+  <div class="title">Технически — можно.<br>Но я не рекомендую.</div>
+  <div class="divider"></div>
+  <div class="body">
+    Да, существуют анестетики<br>
+    которые считаются совместимыми с ГВ.<br><br>
+    Но операция — это <strong>стресс для организма.</strong><br><br>
+    А стресс — одна из главных причин<br>
+    почему молоко пропадает.
+  </div>
+</div>
+
+<!-- СЛАЙД 3 -->
+<div class="slide" id="s3">
+  <div class="slide-num slide-num-tl">3 / 6</div>
+  <div class="logo logo-tr">@poslerodovaya.hirurgiya</div>
+  <div class="title">Что происходит<br>с молоком</div>
+  <div class="divider"></div>
+  <div class="body">
+    Операция → стресс → кортизол → лактация падает.<br><br>
+    Это не гарантия. Но риск реальный.<br><br>
+    Я видел такие случаи. И не хочу<br>
+    чтобы мама потеряла ГВ из-за плановой операции,<br>
+    которую можно сделать через несколько месяцев.
+  </div>
+</div>
+
+<!-- СЛАЙД 4 -->
+<div class="slide slide-warm" id="s4">
+  <div class="slide-num slide-num-tl">4 / 6</div>
+  <div class="logo logo-tr">@poslerodovaya.hirurgiya</div>
+  <div class="title">Моя рекомендация</div>
+  <div class="divider"></div>
+  <div class="body">
+    Завершите ГВ — и тогда операция.<br><br>
+    Грыжа, диастаз, варикоз — <strong>плановые операции.</strong><br>
+    Несколько месяцев ничего критически<br>
+    не изменят.<br><br>
+    Зато ГВ вы не потеряете.
+  </div>
+  <div class="schema-box">
+    <div class="schema-title">Исключение</div>
+    <div class="schema-text">Ущемление грыжи — это экстренная ситуация. Здесь не ждём.</div>
+  </div>
+</div>
+
+<!-- СЛАЙД 5 -->
+<div class="slide" id="s5">
+  <div class="slide-num slide-num-tl">5 / 6</div>
+  <div class="logo logo-tr">@poslerodovaya.hirurgiya</div>
+  <div class="title">Что делать пока кормишь</div>
+  <div class="divider"></div>
+  <ul class="checklist">
+    <li>При варикозе — компрессия и наблюдение</li>
+    <li>При грыже — избегать натуживания и тяжестей</li>
+    <li>При диастазе — щадящая физическая нагрузка</li>
+    <li>Прийти на консультацию — зафиксировать картину</li>
+  </ul>
+</div>
+
+<!-- СЛАЙД 6 — CTA -->
+<div class="slide slide-cta" id="s6">
+  <div class="accent-line"></div>
+  <div class="cta-headline">Завершите ГВ —<br>и приходите.<br>Мы подождём.</div>
+  <div class="cta-sub">А пока — можно прийти на консультацию,<br>зафиксировать диагноз и спланировать операцию заранее.</div>
+  <div class="cta-btn">→ @hirurg_moskva</div>
+  <div class="logo logo-br logo-cta">@poslerodovaya.hirurgiya</div>
+  <div class="slide-num slide-num-bl num-cta">6 / 6</div>
+</div>
+
+</body>
+</html>
