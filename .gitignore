@@ -1,0 +1,5 @@
+
+# внутренние файлы — не публиковать (07.12.2026)
+*.md
+content/
+cena-operacii-poslerodovaya.html
